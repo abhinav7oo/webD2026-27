@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Assignment 4</title>
+</head>
+<body>
+  <!-- SEMANTIC layout: tags describe the meaning of each part -->
+  <header>
+    <h1>College Portal</h1>
+  </header>
+
+  <nav>
+    <a href="#">Home</a> |
+    <a href="#">Courses</a>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Admission Open</h2>
+      <p>Apply before 30 June.</p>
+    </section>
+    <aside>
+      <p>Notice: Library closed Sunday.</p>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 College</p>
+  </footer>
+
+  <!--
+  NON-SEMANTIC (div) version of the same layout, for comparison:
+  Every part is just <div>, so the tag name gives no meaning to
+  browsers, search engines or screen readers.
+
+  <div id="header"> <h1>College Portal</h1> </div>
+  <div id="nav"> <a href="#">Home</a> | <a href="#">Courses</a> </div>
+  <div id="main">
+    <div class="section"> <h2>Admission Open</h2> <p>Apply before 30 June.</p> </div>
+    <div class="aside"> <p>Notice: Library closed Sunday.</p> </div>
+  </div>
+  <div id="footer"> <p>&copy; 2026 College</p> </div>
+  -->
+</body>
+</html>
