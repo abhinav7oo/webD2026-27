@@ -1,25 +1,36 @@
+<!DOCTYPE html>
 <html>
-    <head>
-        <title>forms</title>
-    </head>
-    <body>
-        <form align="center">
-        <h1 align="center"><b>HOTEL ROOM BOOKING</b></h1><br>
-        <label align="center">Full name <input type="text"></label><br>
-        <label align="center">Emial<input type="email"></label><br>
-        <label align="center">phone no<input type="tel"></label><br>
-        <label align="center">check in date<input type="date"></label><br>
-        <label align="center">check out date<input type="date"></label><br>
-        <select>selecthe room
-            <option>single room</option>
-            <option>double room</option>
-            <option>duplex</option>
-            <option>pent house</option>
-        </select><br>
-        <label align="center">no of guest<input type="number"></label><br>
-        service<textarea rows="4" cols="7">
-        
-        
+<head>
+    <title>Hotel Room Booking Form</title>
+</head>
+<body>
+    <h2>Hotel Room Booking Form</h2>
 
-        </body>
-    </html>
+    <form>
+        <p>Full Name: <input type="text" name="fullname"></p>
+        <p>Email: <input type="email" name="email"></p>
+        <p>Phone: <input type="tel" name="phone"></p>
+        <p>Check-in Date: <input type="date" name="checkin"></p>
+        <p>Check-out Date: <input type="date" name="checkout"></p>
+
+        <p>Room Type:
+            <select name="roomtype">
+                <option>Single Room</option>
+                <option>Double Room</option>
+                <option>Deluxe Room</option>
+                <option>Suite</option>
+            </select>
+        </p>
+
+        <p>Number of Guests: <input type="text" name="guests" size="4"></p>
+
+        <p>
+            Special Requests:<br>
+            <textarea name="requests" rows="3" cols="28"></textarea>
+        </p>
+
+        <input type="submit" value="Book Now">
+        <input type="reset" value="Reset Form">
+    </form>
+</body>
+</html>
