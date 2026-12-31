@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INCREDIBLE INDIA – Explore the Beauty of India</title>
+    <style>
+        /* =========================================
+           GLOBAL STYLES & COLOR THEME
+           Saffron (#FF9933), White (#FFFFFF),
+           Green (#138808), Dark Navy (#0b192c)
+        ========================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        /* =========================================
+           HEADER & NAVIGATION BAR
+        ========================================= */
+        header {
+            background-color: #0b192c;
+            border-bottom: 4px solid #FF9933;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #FFFFFF;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo .saffron { color: #FF9933; }
+        .logo .green { color: #138808; }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        nav ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #FF9933;
+            color: #0b192c;
+        }
+
+        /* =========================================
+           HERO SECTION
+        ========================================= */
+        .hero {
+            min-height: 78vh;
+            background: linear-gradient(rgba(11, 25, 44, 0.58), rgba(11, 25, 44, 0.58)),
+                        url('https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80')
+                        no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #FFFFFF;
+            padding: 30px 20px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 14px;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.65);
+        }
+
+        .hero p {
+            font-size: 19px;
+            max-width: 720px;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #FF9933;
+            color: #0b192c;
+            padding: 12px 28px;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s, color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #138808;
+            color: #FFFFFF;
+            transform: translateY(-3px);
+        }
+
+        /* =========================================
+           SECTIONS & TYPOGRAPHY
+        ========================================= */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px 50px;
+        }
+
+        .page-section {
+            padding-top: 55px;
+            margin-bottom: 25px;
+        }
+
+        .section-banner {
+            background-color: #0b192c;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 28px 20px;
+            border-radius: 10px;
+            border-bottom: 4px solid #138808;
+            margin-bottom: 28px;
+        }
+
+        .section-banner h2 {
+            font-size: 30px;
+            color: #FF9933;
+            margin-bottom: 6px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            color: #0b192c;
+            margin-bottom: 8px;
+        }
+
+        .tricolor-bar {
+            width: 110px;
+            height: 4px;
+            margin: 0 auto 22px;
+            background: linear-gradient(to right, #FF9933 33%, #FFFFFF 33%, #FFFFFF 66%, #138808 66%);
+            border-radius: 2px;
+        }
+
+        .intro-box {
+            background-color: #FFFFFF;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-left: 6px solid #FF9933;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        /* =========================================
+           CARD GRIDS (DESTINATIONS & FOOD)
+        ========================================= */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .card-content {
+            padding: 18px;
+        }
+
+        .card-content h3 {
+            color: #0b192c;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .card-content p {
+            color: #555555;
+            font-size: 14.5px;
+        }
+
+        /* =========================================
+           CULTURE & HERITAGE
+        ========================================= */
+        .culture-section {
+            display: flex;
+            align-items: center;
+            gap: 26px;
+            background-color: #FFFFFF;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            margin-bottom: 22px;
+            border-top: 4px solid #138808;
+        }
+
+        .culture-section.reverse {
+            flex-direction: row-reverse;
+            border-top-color: #FF9933;
+        }
+
+        .culture-section img {
+            width: 44%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .culture-text {
+            width: 56%;
+        }
+
+        .culture-text h3 {
+            color: #0b192c;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        /* =========================================
+           GALLERY
+        ========================================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 18px;
+        }
+
+        .gallery-item {
+            background-color: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        .gallery-caption {
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+            color: #0b192c;
+        }
+
+        /* =========================================
+           CONTACT SECTION
+        ========================================= */
+        .contact-container {
+            display: flex;
+            gap: 26px;
+            flex-wrap: wrap;
+        }
+
+        .contact-box,
+        .info-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: #FFFFFF;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-box { border-top: 5px solid #FF9933; }
+        .info-box { border-top: 5px solid #138808; }
+
+        .contact-box h3,
+        .info-box h3 {
+            color: #0b192c;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #0b192c;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .info-item {
+            margin-bottom: 16px;
+        }
+
+        .info-item h4 {
+            color: #138808;
+            margin-bottom: 3px;
+        }
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+        footer {
+            background-color: #0b192c;
+            color: #FFFFFF;
+            text-align: center;
+            padding: 24px 20px;
+            border-top: 4px solid #138808;
+        }
+
+        footer span {
+            color: #FF9933;
+            font-weight: bold;
+        }
+
+        /* =========================================
+           RESPONSIVE DESIGN
+        ========================================= */
+        @media (max-width: 768px) {
+            nav { flex-direction: column; }
+            nav ul { justify-content: center; }
+            .hero h1 { font-size: 32px; }
+            .culture-section,
+            .culture-section.reverse { flex-direction: column; }
+            .culture-section img,
+            .culture-text { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">
+                <span class="saffron">INCREDIBLE</span> INDIA <span class="green">●</span>
+            </a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#culture">Culture &amp; Heritage</a></li>
+                <li><a href="#food">Indian Food</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>Explore the Incredible Beauty of India</h1>
+        <p>From the snow-capped Himalayas to the serene backwaters of Kerala, discover vibrant traditions, historic monuments, and unforgettable flavors.</p>
+        <a href="#destinations" class="btn">Explore Now</a>
+    </section>
+
+    <main>
+        <!-- Introduction & Popular Destinations -->
+        <section class="intro-box">
+            <h2 class="section-title">Welcome to Incredible India</h2>
+            <div class="tricolor-bar"></div>
+            <p>India blends ancient heritage, diverse landscapes, and warm hospitality—<em>Atithi Devo Bhava</em>. Start with our top highlights below or jump straight to any section from the top menu.</p>
+        </section>
+
+        <!-- Destinations Section -->
+        <section id="destinations" class="page-section">
+            <div class="section-banner">
+                <h2>Famous Indian Destinations</h2>
+                <p>Iconic cities, mountains, beaches, and spiritual hubs</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80" alt="Taj Mahal, Agra">
+                    <div class="card-content">
+                        <h3>Taj Mahal, Agra</h3>
+                        <p>White marble UNESCO World Heritage monument and one of the Seven Wonders of the World.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" alt="Jaipur, Rajasthan">
+                    <div class="card-content">
+                        <h3>Jaipur, Rajasthan</h3>
+                        <p>The Pink City known for Amer Fort, Hawa Mahal, palaces, and royal markets.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" alt="Goa">
+                    <div class="card-content">
+                        <h3>Goa</h3>
+                        <p>Golden beaches, palm groves, historic churches, and lively coastal culture.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80" alt="Kashmir">
+                    <div class="card-content">
+                        <h3>Kashmir</h3>
+                        <p>Dal Lake shikaras, Mughal gardens, and snowy valleys in northern India.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80" alt="Kerala">
+                    <div class="card-content">
+                        <h3>Kerala</h3>
+                        <p>Peaceful backwaters, houseboats, tea hills, and tropical greenery.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="Manali">
+                    <div class="card-content">
+                        <h3>Manali, Himachal Pradesh</h3>
+                        <p>Himalayan hill station popular for mountain views, valleys, and adventure.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80" alt="Varanasi">
+                    <div class="card-content">
+                        <h3>Varanasi, Uttar Pradesh</h3>
+                        <p>Ancient spiritual city famous for its river ghats and evening Ganga Aarti.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80" alt="Ladakh">
+                    <div class="card-content">
+                        <h3>Ladakh</h3>
+                        <p>High-altitude desert with Pangong Lake, monasteries, and dramatic passes.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture & Heritage Section -->
+        <section id="culture" class="page-section">
+            <div class="section-banner">
+                <h2>Culture &amp; Heritage</h2>
+                <p>Festivals, classical arts, monuments, and traditional attire</p>
+            </div>
+
+            <div class="culture-section">
+                <img src="https://images.unsplash.com/photo-1574068468668-a05a11f851ac?auto=format&fit=crop&w=900&q=80" alt="Diwali Festival">
+                <div class="culture-text">
+                    <h3>Diwali – The Festival of Lights</h3>
+                    <p>Celebrated with clay diyas, rangoli designs, sweets, and family gatherings marking the triumph of light over darkness.</p>
+                </div>
+            </div>
+
+            <div class="culture-section reverse">
+                <img src="https://images.unsplash.com/photo-1551731409-43eb3e517a1a?auto=format&fit=crop&w=900&q=80" alt="Holi Festival">
+                <div class="culture-text">
+                    <h3>Holi – The Festival of Colors</h3>
+                    <p>Spring celebration filled with gulal colors, music, dance, and festive treats across towns and cities.</p>
+                </div>
+            </div>
+
+            <div class="culture-section">
+                <img src="https://images.unsplash.com/photo-1545048702-79362596cdc9?auto=format&fit=crop&w=900&q=80" alt="Indian Classical Dance">
+                <div class="culture-text">
+                    <h3>Indian Classical Dance</h3>
+                    <p>Forms like Bharatanatyam, Kathak, Odissi, and Kathakali combine storytelling, rhythm, and expressive movement.</p>
+                </div>
+            </div>
+
+            <div class="culture-section reverse">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80" alt="Traditional Clothing">
+                <div class="culture-text">
+                    <h3>Traditional Clothing</h3>
+                    <p>Handloom sarees, lehengas, kurtas, sherwanis, and embroidered jootis showcase regional artistry across India.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Indian Food Section -->
+        <section id="food" class="page-section">
+            <div class="section-banner">
+                <h2>Indian Food</h2>
+                <p>Signature dishes from across the country</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="Biryani">
+                    <div class="card-content">
+                        <h3>Biryani</h3>
+                        <p>Aromatic spiced rice layered with herbs, saffron, and vegetables or meat.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=800&q=80" alt="Masala Dosa">
+                    <div class="card-content">
+                        <h3>Masala Dosa</h3>
+                        <p>Crispy South Indian crepe filled with spiced potato, served with sambar and chutney.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=800&q=80" alt="Chole Bhature">
+                    <div class="card-content">
+                        <h3>Chole Bhature</h3>
+                        <p>Tangy chickpea curry paired with fluffy, golden fried bhature bread.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80" alt="Dhokla">
+                    <div class="card-content">
+                        <h3>Dhokla</h3>
+                        <p>Soft, spongy steamed Gujarati snack tempered with mustard seeds and curry leaves.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken">
+                    <div class="card-content">
+                        <h3>Butter Chicken</h3>
+                        <p>Tender chicken simmered in a rich, creamy tomato and butter spice gravy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="page-section">
+            <div class="section-banner">
+                <h2>Gallery</h2>
+                <p>Hover over any photo to zoom in</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80" alt="Taj Mahal">
+                    <div class="gallery-caption">Taj Mahal, Agra</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80" alt="Jaipur">
+                    <div class="gallery-caption">Hawa Mahal, Jaipur</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80" alt="Goa">
+                    <div class="gallery-caption">Goa Coast</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80" alt="Kashmir">
+                    <div class="gallery-caption">Dal Lake, Kashmir</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80" alt="Kerala">
+                    <div class="gallery-caption">Kerala Backwaters</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80" alt="Varanasi">
+                    <div class="gallery-caption">Varanasi Ghats</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80" alt="Ladakh">
+                    <div class="gallery-caption">Ladakh Peaks</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80" alt="Manali">
+                    <div class="gallery-caption">Manali Hills</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="page-section">
+            <div class="section-banner">
+                <h2>Contact Us</h2>
+                <p>Plan your trip or ask for travel recommendations</p>
+            </div>
+
+            <div class="contact-container">
+                <div class="contact-box">
+                    <h3>Send a Message</h3>
+                    <form action="#" method="post">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="destination">Destination of Interest</label>
+                            <select id="destination" name="destination" required>
+                                <option value="">-- Choose Destination --</option>
+                                <option value="taj-mahal">Taj Mahal, Agra</option>
+                                <option value="jaipur">Jaipur</option>
+                                <option value="goa">Goa</option>
+                                <option value="kashmir">Kashmir</option>
+                                <option value="kerala">Kerala</option>
+                                <option value="manali">Manali</option>
+                                <option value="varanasi">Varanasi</option>
+                                <option value="ladakh">Ladakh</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="4" placeholder="Write your message..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+
+                <div class="info-box">
+                    <h3>Contact Information</h3>
+                    <div class="info-item">
+                        <h4>Address</h4>
+                        <p>Connaught Place, New Delhi – 110001, India</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>info@incredibleindia-demo.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <p>+91 1800-111-363</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Hours</h4>
+                        <p>Monday – Saturday, 9:30 AM – 6:00 PM IST</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 <span>INCREDIBLE INDIA</span> – Explore the Beauty of India</p>
+        <p>Single-File HTML5 &amp; CSS3 Project</p>
+    </footer>
+
+</body>
+</html>
